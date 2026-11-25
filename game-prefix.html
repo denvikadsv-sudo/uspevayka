@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>В каком слове есть приставка? — игра по русскому языку для 2–3 класса | Успевайка</title>
+  <meta name="description" content="Бесплатная игра «В каком слове есть приставка?»: найди слова с приставкой и не попадись на хитрые слова, где по-, за- или у- — часть корня. Подсказка-проверка внутри. Без регистрации.">
+  <link rel="canonical" href="https://uspevaika-online.ru/game-prefix.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uspevaika-online.ru/game-prefix.html">
+  <meta property="og:title" content="В каком слове есть приставка? — игра для 2–3 класса | Успевайка">
+  <meta property="og:description" content="Бесплатная игра «В каком слове есть приставка?»: найди слова с приставкой и не попадись на хитрые слова, где по-, за- или у- — часть корня. Подсказка-проверка внутри. Без регистрации.">
+  <meta property="og:image" content="https://uspevaika-online.ru/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Успевайка">
+  <meta name="theme-color" content="#7BBFD4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="В каком слове есть приставка? — игра для 2–3 класса | Успевайка">
+  <meta name="twitter:description" content="Бесплатная игра «В каком слове есть приставка?»: найди слова с приставкой и не попадись на хитрые слова, где по-, за- или у- — часть корня. Подсказка-проверка внутри. Без регистрации.">
+  <meta name="twitter:image" content="https://uspevaika-online.ru/images/og-image.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Мобильные браузеры рисуют вокруг нажатого элемента голубой прямоугольник с острыми углами — отключаем */
+    :root, a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; }
+    a, button, summary, label, [role="button"] { touch-action: manipulation; }
+    :root {
+      --sky: #7BBFD4;
+      --sky-light: #C8E8F4;
+      --sky-pale: #DCF0F8;
+      --yellow: #F5D76E;
+      --yellow-dark: #E8C84A;
+      --coral: #FF8A7A;
+      --green: #6BC5A0;
+      --brown: #6B4E3D;
+      --ink: #2C3E50;
+      --muted: #6B7C8D;
+      --bg: #F0F9FF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    h1, h2, h3, h4 { font-family: 'Rubik', sans-serif; line-height: 1.25; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    section { padding: 64px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    .nav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.93); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 2px 16px rgba(123,191,212,.12); }
+    .nav__inner { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+    .nav__logo { display:flex; align-items:center; gap:10px; font-family:'Rubik',sans-serif; font-size:1.35rem; font-weight:700; color:var(--sky); flex-shrink:0; }
+    .nav__logo img { height:44px; width:auto; border-radius:6px; }
+    .nav__links { display:flex; align-items:center; gap:24px; list-style:none; }
+    .nav__links a { font-size:.9rem; font-weight:600; color:var(--muted); transition:color .2s; }
+    .nav__links a:hover, .nav__links a.active { color:var(--sky); }
+    .nav__right { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .nav__phone { font-family:'Rubik',sans-serif; font-weight:600; color:var(--muted); white-space:nowrap; font-size:.88rem; }
+    .nav__phone:hover { color:var(--sky); }
+    .nav__cta { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,var(--sky) 0%,#5aafc8 100%); color:#fff; padding:9px 20px; border-radius:50px; font-size:.88rem; font-weight:700; white-space:nowrap; box-shadow:0 4px 14px rgba(123,191,212,.38); transition:all .22s; }
+    .nav__cta:hover { transform:translateY(-1px); box-shadow:0 7px 22px rgba(123,191,212,.5); color:#fff; }
+    .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .burger span { display:block; width:24px; height:3px; background:var(--ink); border-radius:3px; transition:.3s; }
+    .nav__mobile { display:none; flex-direction:column; background:var(--bg); border-top:1px solid var(--sky-light); padding:0 24px 16px; }
+    .nav__mobile a { display:block; padding:12px 0; font-weight:600; border-bottom:1px solid var(--sky-pale); color:var(--ink); }
+    .nav__mobile a:last-child { border-bottom:none; }
+    .nav__mobile.open { display:flex; }
+
+    /* PAGE HERO */
+    .gp-hero { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); padding: 36px 0 28px; }
+    .gp-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); margin-bottom: 18px; flex-wrap: wrap; }
+    .gp-breadcrumb a { color: var(--sky); font-weight: 600; transition: opacity .2s; }
+    .gp-breadcrumb a:hover { opacity: .75; }
+    .gp-breadcrumb__sep { color: var(--sky-light); }
+    .gp-hero__eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); margin-bottom: 10px; }
+    .gp-hero__title { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+    .gp-hero__title .accent { color: var(--sky); }
+    .gp-hero__letters { display: inline-flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .gp-letter-chip { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; font-size: 1.35rem; font-weight: 900; border: 2.5px solid; }
+    .gp-letter-chip--ye  { background: #EBF7FB; border-color: #7BBFD4; color: var(--ink); }
+    .gp-letter-chip--yo  { background: #FEF9E8; border-color: #E8C84A; color: var(--ink); }
+    .gp-letter-chip--yu  { background: #FEEDED; border-color: #FF8A7A; color: var(--ink); }
+    .gp-letter-chip--ya  { background: #EAF9F3; border-color: #6BC5A0; color: var(--ink); }
+    .gp-hero__sub { color: var(--muted); font-size: 1rem; max-width: 580px; line-height: 1.72; margin-bottom: 0; }
+
+    /* GAME AREA */
+    .gp-play { background: var(--bg); padding: 0 0 56px; }
+    .game-wrapper { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 2px solid var(--sky-light); box-shadow: 0 8px 32px rgba(123,191,212,.15); }
+    .game-wrapper::before { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--sky), var(--yellow), var(--coral), var(--green)); }
+    .game-footer { max-width: 800px; margin: 28px auto 0; text-align: center; }
+    .game-footer-text { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
+    .game-footer__cta { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--sky), #5aafc8); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: .95rem; font-weight: 700; box-shadow: 0 4px 16px rgba(123,191,212,.35); transition: transform .2s, box-shadow .2s; }
+    .game-footer__cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(123,191,212,.5); color: #fff; }
+
+    /* RULE CARD */
+    .gp-rule { background: #fff; padding: 40px 0 48px; }
+    .gp-rule__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 28px auto 0; }
+    .gp-rule__card { border-radius: 18px; padding: 20px; }
+    .gp-rule__card--2 { background: #FFFAE8; border: 2px solid var(--yellow-dark); }
+    .gp-rule__card--1 { background: #EAF9F3; border: 2px solid var(--green); }
+    .gp-rule__label { font-size: 1rem; font-weight: 900; margin-bottom: 10px; }
+    .gp-rule__card--2 .gp-rule__label { color: #7a5200; }
+    .gp-rule__card--1 .gp-rule__label { color: #1a5438; }
+    .gp-rule__list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .gp-rule__list li { font-size: .88rem; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+    .gp-rule__list li::before { content: '→'; color: var(--sky); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .section-title { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; text-align: center; margin-bottom: 8px; }
+    .section-title .accent { color: var(--sky); }
+    .section-subtitle { text-align: center; color: var(--muted); font-size: .95rem; max-width: 480px; margin: 0 auto; line-height: 1.65; }
+
+    /* CTA SECTION */
+    .gp-cta { background: linear-gradient(135deg, var(--sky) 0%, #4ea8c4 100%); text-align: center; padding: 56px 0; }
+    .gp-cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .gp-cta p { color: rgba(255,255,255,.88); font-size: 1rem; margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.72; }
+    .gp-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--sky); padding: 14px 34px; border-radius: 50px; font-size: 1rem; font-weight: 700; box-shadow: 0 6px 24px rgba(0,0,0,.18); transition: all .22s; }
+    .gp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,.25); color: var(--sky); }
+
+    /* FOOTER */
+    .footer { background:var(--ink); color:rgba(255,255,255,.7); padding:40px 0; }
+    .footer__inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .footer__logo { display:flex; align-items:center; gap:14px; font-family:'Rubik',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; }
+    .footer__logo img { height:64px; width:auto; padding:6px 12px; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+    .footer__tagline { font-family:'Nunito',sans-serif; font-size:.9rem; font-weight:600; line-height:1.45; color:rgba(255,255,255,.82); text-align:left; }
+    .footer__copy { font-size:.85rem; text-align:center; }
+    .footer__socials { display:flex; gap:10px; }
+    .footer__socials a { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#fff; transition:background .2s; }
+    .footer__socials a:hover { background:var(--sky); }
+    .footer__socials svg { width:20px; height:20px; fill:currentColor; }
+
+
+
+
+    /* ИГРА: ПРИСТАВКИ */
+    .pf-inner { padding: 20px 20px 24px; }
+    .pf-hdr { margin-bottom: 14px; }
+    .pf-hdr-top { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .pf-title { font-family:'Rubik',sans-serif; font-size:clamp(1rem,3vw,1.3rem); font-weight:800; color:var(--sky); }
+    .pf-sub { font-size:.875rem; color:var(--muted); }
+    .pf-prog-row { display:flex; align-items:center; gap:10px; }
+    .pf-prog-track { flex:1; height:12px; background:var(--sky-pale); border-radius:99px; overflow:hidden; }
+    .pf-prog-fill { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--sky)); border-radius:99px; transition:width .4s; }
+    .pf-prog-text { font-size:.82rem; font-weight:800; color:var(--muted); white-space:nowrap; }
+
+    .pf-task { background:#FFFAE8; border:2px solid var(--yellow-dark); border-radius:16px; padding:12px 16px; margin-bottom:12px; font-size:1.05rem; font-weight:700; text-align:center; }
+    .pf-task b { color:var(--coral); }
+    .pf-pre { display:inline-block; background:#FFE9A8; border:2px solid var(--yellow-dark); border-radius:8px; padding:0 .3em; margin-right:2px; line-height:1.25; color:var(--ink); }
+    .pf-task .pf-pre { font-weight:800; }
+
+    .pf-hint { display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--sky-pale); border:2px solid var(--sky-light); border-radius:16px; padding:10px 14px; margin-bottom:12px; font-size:.92rem; line-height:1.5; color:var(--ink); }
+    .pf-hint__text { flex:1 1 260px; }
+    .pf-hint__text b { color:var(--coral); }
+    .pf-hint-btn { font-family:'Rubik',sans-serif; font-weight:700; font-size:.9rem; color:#7a5200; background:var(--yellow); border:2px solid var(--yellow-dark); border-radius:50px; padding:8px 18px; cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .15s; }
+    .pf-hint-btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 4px 12px rgba(232,200,74,.55); }
+    .pf-hint-btn:disabled { opacity:.45; cursor:default; }
+    .pf-hint-btn.on { background:#fff; border-color:var(--coral); color:#b24a3c; animation:pfPulse 1.2s infinite; }
+    @keyframes pfPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,138,122,.55)} 50%{box-shadow:0 0 0 7px rgba(255,138,122,0)} }
+
+    .pf-count { text-align:center; font-size:.85rem; font-weight:800; color:var(--muted); margin-bottom:8px; }
+    .pf-bank { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; padding:14px 12px; background:var(--sky-pale); border:2px dashed var(--sky); border-radius:18px; }
+    .pf-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:74px; padding:10px 8px; font-family:'Nunito',sans-serif; color:var(--ink); background:#fff; border:2.5px solid var(--sky); border-radius:16px; cursor:pointer; box-shadow:0 3px 0 var(--sky-light); transition:transform .15s, box-shadow .15s, background .15s, border-color .15s; }
+    .pf-card:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 14px rgba(123,191,212,.45); background:#F4FBFE; }
+    .pf-card:focus-visible { outline:3px solid var(--coral); outline-offset:2px; }
+    .pf-card:disabled { cursor:default; }
+    .pf-card__w { font-weight:800; font-size:1.2rem; line-height:1.3; word-break:break-word; text-align:center; }
+    .pf-card__sub { font-size:.8rem; font-weight:700; color:var(--muted); min-height:1.1em; text-align:center; }
+    .pf-card--ok { background:#EAF9F3; border-color:var(--green); box-shadow:none; opacity:1; animation:pfPop .35s ease; }
+    .pf-card--ok .pf-card__sub { color:#1a5438; }
+    .pf-card--wrong { background:#FFEFEC; border-color:var(--coral); box-shadow:none; animation:pfShake .45s; }
+    .pf-card--wrong .pf-card__w { text-decoration:line-through; text-decoration-color:var(--coral); color:#b24a3c; }
+    .pf-card--wrong .pf-card__sub { color:#b24a3c; }
+    .pf-card--revealed { opacity:.6; border-style:dashed; box-shadow:none; }
+    .pf-card--peek:not(.pf-card--ok):not(.pf-card--wrong):not(.pf-card--revealed) { border-color:var(--yellow-dark); background:#FFFAE8; }
+    .pf-card--aim:not(:disabled) { border-color:var(--yellow-dark); }
+    @keyframes pfPop { 0%{transform:scale(1)} 40%{transform:scale(1.1)} 100%{transform:scale(1)} }
+    @keyframes pfShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+
+    .pf-feedback { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; margin:12px 0 0; min-height:52px; padding:10px 14px; border-radius:16px; background:#F7FBFD; border:2px solid var(--sky-light); font-weight:700; font-size:.95rem; text-align:center; line-height:1.55; }
+    .pf-feedback--ok { background:#EAF9F3; border-color:var(--green); color:#1a5438; }
+    .pf-feedback--bad { background:#FFEFEC; border-color:var(--coral); color:#a2412f; }
+    .pf-feedback--tip { background:#FFFAE8; border-color:var(--yellow-dark); color:#5c4300; }
+    .pf-feedback--done { background:#EAF9F3; border-color:var(--green); color:#1a5438; }
+    .pf-feedback__text { flex:1 1 220px; }
+    .pf-next { font-family:'Rubik',sans-serif; font-weight:700; font-size:1rem; color:#fff; background:linear-gradient(135deg,var(--green),#4fae88); border:none; border-radius:50px; padding:11px 26px; cursor:pointer; box-shadow:0 4px 14px rgba(107,197,160,.55); animation:pfNext 1.4s infinite; }
+    .pf-next:hover { transform:translateY(-2px); }
+    @keyframes pfNext { 0%,100%{box-shadow:0 4px 14px rgba(107,197,160,.55)} 50%{box-shadow:0 4px 24px rgba(107,197,160,.95)} }
+
+    .pf-explain { margin-top:12px; background:#fff; border:2px solid var(--sky-light); border-radius:16px; padding:12px 16px; font-size:.9rem; line-height:1.55; color:var(--muted); }
+    .pf-explain h3 { font-size:.95rem; color:var(--ink); margin:8px 0 6px; }
+    .pf-explain h3:first-child { margin-top:0; }
+    .pf-explain ul { list-style:none; }
+    .pf-explain li { margin-bottom:5px; }
+    .pf-explain b { color:var(--ink); }
+
+    /* победа (общая для игр) */
+    .cn-overlay { position: fixed; inset: 0; background: rgba(44,62,80,.72); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
+    .cn-overlay.hidden { display: none; }
+    .cn-cf { position: fixed; inset: 0; pointer-events: none; z-index: 499; display: none; }
+    @keyframes cn-win-in { from{transform:scale(.5) rotate(-8deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+    .cn-win-card { background: #fff; border-radius: 24px; padding: 36px 32px 32px; text-align: center; max-width: 340px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); animation: cn-win-in .5s cubic-bezier(.34,1.56,.64,1) both; }
+    .cn-win-stars { font-size: 2.4rem; margin-bottom: 4px; letter-spacing: 4px; }
+    .cn-win-title { font-family: 'Rubik', sans-serif; font-size: 2.1rem; font-weight: 900; color: var(--sky); letter-spacing: -.03em; margin-bottom: 8px; }
+    .cn-win-sub { font-size: 1rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+    .cn-win-score { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; font-size: 1.05rem; font-weight: 800; }
+    .cn-win-btn { background: linear-gradient(135deg, var(--sky), var(--green)); color: #fff; padding: 14px 32px; border-radius: 999px; font-size: 1.1rem; font-weight: 800; font-family: 'Nunito', sans-serif; cursor: pointer; border: none; box-shadow: 0 4px 16px rgba(91,175,196,.4); transition: transform .15s, box-shadow .15s; }
+    .cn-win-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,175,196,.5); }
+
+    /* памятка: слово с приставкой */
+    .pf-demo { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; max-width:700px; margin:26px auto 0; font-family:'Rubik',sans-serif; font-weight:700; font-size:1.25rem; }
+    .pf-demo span { white-space:nowrap; }
+    .pf-demo small { font-family:'Nunito',sans-serif; font-size:.85rem; color:var(--muted); font-weight:700; margin-left:4px; }
+
+    .gp-rule__list li { display:block; }
+    .gp-rule__list li::before { margin-right:7px; }
+    @media (max-width:640px) {
+      .burger { display:flex; }
+      .nav__links, .nav__phone, .nav__cta { display:none; }
+      .gp-rule__grid { grid-template-columns:1fr; }
+      .footer__inner { flex-direction:column; text-align:center; }
+    }
+    @media (max-width:560px) {
+      .pf-inner { padding:14px 12px 18px; }
+      .pf-bank { grid-template-columns:repeat(2,1fr); padding:10px 8px; gap:8px; }
+      .pf-card__w { font-size:1.05rem; }
+      .pf-hint-btn { width:100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pf-card--ok, .pf-card--wrong, .pf-next, .pf-hint-btn.on, .cn-win-card { animation:none; }
+      .pf-card, .pf-prog-fill { transition:none; }
+    }
+
+
+    /* Меню: когда пункты не помещаются в одну строку, показываем бургер (телефон и кнопка — в выпадающем меню) */
+    @media (max-width: 1100px) {
+      .nav__links, .nav__phone, .nav__cta { display: none; }
+      .burger { display: flex; }
+    }
+    @media (min-width: 1101px) { .nav__mobile { display: none !important; } }
+      .gp-more { background: #fff; padding: 48px 0; border-top: 2px solid var(--sky-light); }
+    .gp-more h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; color: var(--ink); margin-bottom: 8px; text-align: center; }
+    .gp-more__lead { text-align: center; color: var(--muted); font-size: .95rem; margin-bottom: 22px; }
+    .gp-more__row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; max-width: 880px; margin-left: auto; margin-right: auto; }
+    .gp-more__chip { background: var(--sky-pale); color: var(--ink); border: 2px solid var(--sky-light); padding: 9px 18px; border-radius: 50px; font-size: .9rem; font-weight: 700; transition: all .2s; }
+    .gp-more__chip:hover { background: var(--sky); border-color: var(--sky); color: #fff; transform: translateY(-1px); }
+    .gp-more__all { text-align: center; margin-top: 18px; }
+    .gp-more__all a { color: var(--sky); font-weight: 800; border-bottom: 2px solid var(--sky-light); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "name": "В каком слове есть приставка? — учебная игра",
+        "description": "Бесплатная игра «В каком слове есть приставка?»: найди слова с приставкой и не попадись на хитрые слова, где по-, за- или у- — часть корня. Подсказка-проверка внутри. Без регистрации.",
+        "url": "https://uspevaika-online.ru/game-prefix.html",
+        "inLanguage": "ru-RU",
+        "isAccessibleForFree": true,
+        "educationalLevel": "2–3 класс",
+        "about": {"@type": "Thing", "name": "Русский язык"},
+        "learningResourceType": "game",
+        "interactivityType": "active",
+        "provider": {"@type": "EducationalOrganization", "name": "Успевайка", "url": "https://uspevaika-online.ru/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uspevaika-online.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Учебные игры", "item": "https://uspevaika-online.ru/games.html"},
+          {"@type": "ListItem", "position": 3, "name": "В каком слове есть приставка?"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo">
+      <img src="images/logo.png" alt="Логотип Успевайка">
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html#story">История</a></li>
+      <li><a href="index.html#lessons">Занятия</a></li>
+      <li><a href="index.html#teachers">Репетиторы</a></li>
+      <li><a href="index.html#pricing">Цены</a></li>
+      <li><a href="index.html#subjects">Предметы</a></li>
+      <li><a href="games.html" class="active">Игры</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="tel:+79097923750" class="nav__phone">+7 909 792-3750</a>
+      <a href="index.html#contact" class="nav__cta">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="index.html#story">История</a>
+    <a href="index.html#lessons">Занятия</a>
+    <a href="index.html#teachers">Репетиторы</a>
+    <a href="index.html#pricing">Цены</a>
+    <a href="index.html#subjects">Предметы</a>
+    <a href="games.html">Игры</a>
+    <a href="index.html#contact">Контакты</a>
+    <a href="tel:+79097923750">+7 909 792-3750</a>
+    <a href="index.html#contact" style="color:var(--sky);font-weight:800;">→ Записаться на пробное</a>
+  </div>
+</nav>
+
+
+<!-- PAGE HERO -->
+<section class="gp-hero">
+  <div class="container">
+    <nav class="gp-breadcrumb" aria-label="Навигация">
+      <a href="index.html">← Главная</a>
+      <span class="gp-breadcrumb__sep">/</span>
+      <a href="games.html">Игры</a>
+      <span class="gp-breadcrumb__sep">/</span>
+      <span>В каком слове есть приставка?</span>
+    </nav>
+    <div class="gp-hero__eyebrow">📖 Русский язык · 2–3 класс · Школа России</div>
+    <h1 class="gp-hero__title">В каком слове есть <span class="accent">приставка</span>?</h1>
+    <p class="gp-hero__sub">Выбирай только слова с приставкой. Берегись хитрых слов: <em>почта</em>, <em>угол</em> и <em>дорога</em> начинаются так же, как приставки по-, у- и до-, но это уже часть корня. Если сомневаешься — нажми «Подсказка»!</p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="gp-play">
+  <div class="container">
+    <div class="game-wrapper">
+      <div class="pf-inner">
+        <div class="pf-hdr">
+          <div class="pf-hdr-top">
+            <span class="pf-title">Найди приставку</span>
+            <span class="pf-sub">Выбирай только слова с приставкой</span>
+          </div>
+          <div class="pf-prog-row">
+            <div class="pf-prog-track" role="progressbar" aria-label="Прогресс игры"><div class="pf-prog-fill" id="pfProgFill"></div></div>
+            <span class="pf-prog-text" id="pfProgText">Раунд 1 из 6</span>
+          </div>
+        </div>
+        <div class="pf-task" id="pfTask">Нажимай на слова, в которых есть <u>приставка</u></div>
+        <div class="pf-hint">
+          <div class="pf-hint__text">💡 <b>Подсказка:</b> подбери однокоренное слово <b>без приставки</b>. Если такое слово есть — значит, в слове есть приставка. <span id="pfHintEx">Например: при<b>ехал</b> — ехал.</span></div>
+          <button class="pf-hint-btn" id="pfHintBtn" type="button">🔎 Проверь слово</button>
+        </div>
+        <div class="pf-count" id="pfCount"></div>
+        <div class="pf-bank" id="pfBank" aria-label="Слова"></div>
+        <div class="pf-feedback" id="pfFeedback" aria-live="polite"></div>
+        <div class="pf-explain" id="pfExplain" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-footer">
+      <p class="game-footer-text">Понравилась игра? Попробуй занятие с репетитором по русскому языку!</p>
+      <a href="index.html#contact" class="game-footer__cta">Записаться на занятие →</a>
+    </div>
+  </div>
+</section>
+
+<canvas class="cn-cf" id="cnCf"></canvas>
+<div class="cn-overlay hidden" id="cnOverlay" role="dialog" aria-modal="true" aria-labelledby="cnWinTitle">
+  <div class="cn-win-card">
+    <div class="cn-win-stars" id="cnWinStars">⭐ ⭐ ⭐</div>
+    <h2 class="cn-win-title" id="cnWinTitle">Молодец!</h2>
+    <p class="cn-win-sub" id="cnWinSub"></p>
+    <div class="cn-win-score" id="cnWinScore"></div>
+    <button class="cn-win-btn" id="cnWinBtn" type="button">🔄 Играть снова</button>
+  </div>
+</div>
+
+<!-- RULE SECTION -->
+<section class="gp-rule">
+  <div class="container">
+    <h2 class="section-title">Как найти <span class="accent">приставку</span>?</h2>
+    <p class="section-subtitle">Приставка стоит перед корнем и помогает образовать новое слово: <b>ехал — приехал, уехал, поехал</b>.</p>
+    <div class="pf-demo" aria-label="Примеры приставок">
+      <span><span class="pf-pre">при</span>ехал<small>← ехал</small></span>
+      <span><span class="pf-pre">на</span>писал<small>← писал</small></span>
+      <span><span class="pf-pre">вы</span>ход<small>← ход</small></span>
+      <span><span class="pf-pre">под</span>водный<small>← водный</small></span>
+    </div>
+    <div class="gp-rule__grid">
+      <div class="gp-rule__card gp-rule__card--1">
+        <div class="gp-rule__label">✅ Приставка есть</div>
+        <ul class="gp-rule__list">
+          <li>можно подобрать то же слово <strong>без приставки</strong>: приехал — <em>ехал</em></li>
+          <li>приставка меняет значение: ехал, <em>при</em>ехал, <em>у</em>ехал, <em>по</em>ехал</li>
+          <li>приставки: по-, на-, за-, у-, вы-, при-, под-, от-, об-, до-, с-, пере-, раз-, из-, без-</li>
+        </ul>
+      </div>
+      <div class="gp-rule__card gp-rule__card--2">
+        <div class="gp-rule__label">⚠️ Хитрые слова</div>
+        <ul class="gp-rule__list">
+          <li>слово начинается как приставка, но без этих букв слова не остаётся: <strong>почта</strong> — «чта»?</li>
+          <li>иногда остаток — другое слово, но не родственное: <strong>угол</strong> — «гол», <strong>дорога</strong> — «рога»</li>
+          <li>в таких словах «по», «у», «до» — часть корня, приставки нет</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="gp-more">
+  <div class="container">
+    <h2>Другие игры</h2>
+    <p class="gp-more__lead">Тренируйся дальше — все игры бесплатные, без регистрации.</p>
+    <div class="gp-more__row">
+      <a class="gp-more__chip" href="game-vowels.html">Гласные и Согласные</a>
+      <a class="gp-more__chip" href="game-yot.html">Йотированные гласные</a>
+      <a class="gp-more__chip" href="game-stress.html">Ударения в словах</a>
+      <a class="gp-more__chip" href="game-speech.html">Части речи</a>
+      <a class="gp-more__chip" href="game-roots.html">Однокоренные слова</a>
+      <a class="gp-more__chip" href="game-consonants.html">Домики согласных</a>
+      <a class="gp-more__chip" href="game-actions.html">Кто что делает?</a>
+      <a class="gp-more__chip" href="game-clothes.html">Одежда и цвета</a>
+    </div>
+    <div class="gp-more__row">
+      <a class="gp-more__chip" href="game-times.html">Таблица умножения</a>
+      <a class="gp-more__chip" href="game-count.html">Счёт до 100</a>
+      <a class="gp-more__chip" href="game-english.html">Английские слова</a>
+      <a class="gp-more__chip" href="game-truth.html">Правда или ложь?</a>
+      <a class="gp-more__chip" href="game-components.html">Компоненты сложения и вычитания</a>
+      <a class="gp-more__chip" href="game-compose-10.html">Состав числа от 6 до 10</a>
+      <a class="gp-more__chip" href="game-compose-20.html">Состав числа в пределах 20</a>
+      <a class="gp-more__chip" href="game-minuend.html">Найди уменьшаемое</a>
+      <a class="gp-more__chip" href="game-twins.html">Двойняшки</a>
+    </div>
+    <p class="gp-more__all"><a href="games.html">Все обучающие игры →</a></p>
+  </div>
+</section>
+
+<section class="gp-cta">
+  <div class="container">
+    <h2>Хочешь разобраться глубже?</h2>
+    <p>Запишись на пробное занятие с репетитором по русскому языку — объясним любое правило так, чтобы запомнилось навсегда.</p>
+    <a href="index.html#contact" class="gp-cta-btn">
+      Записаться на занятие
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__logo">
+      <img loading="lazy" src="images/logo.png" alt="Логотип Успевайка">
+      <span class="footer__tagline">Команда онлайн-репетиторов<br>для школьников 1–11 классов</span>
+    </div>
+    <div class="footer__copy">© 2024 Успевайка. Все права защищены.</div>
+    <div class="footer__socials">
+      <a href="https://t.me/uspevaika" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      <a href="https://api.whatsapp.com/send?phone=79097923750" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      <a href="https://vk.ru/club.uspevaika" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.779.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+
+
+<script>
+(function(){'use strict';
+
+/*LOGIC-START*/
+/* Раунды: pre — слова с приставкой [слово, приставка, слово без приставки];
+   no — хитрые слова без приставки [слово, начало-«двойник» приставки, своё пояснение (необязательно)]. */
+var ROUNDS=[
+ {pre:[['поехал','по','ехал'],['написал','на','писал'],['забежал','за','бежал'],['запел','за','пел']],
+  no:[['почта','по'],['порт','по'],['заяц','за'],['помидор','по']]},
+ {pre:[['приехал','при','ехал'],['убежал','у','бежал'],['выбежал','вы','бежал'],['пришёл','при','шёл']],
+  no:[['принц','при'],['утка','у'],['выдра','вы'],
+      ['угол','у','Уберём «у» — получится «гол». Слово «гол» есть, но угол — это не гол: слова не родственные. Значит, «у» — часть корня.']]},
+ {pre:[['подплыл','под','плыл'],['отплыл','от','плыл'],['облетел','об','летел'],['отнёс','от','нёс']],
+  no:[['отец','от'],['обезьяна','об'],
+      ['отель','от','Уберём «от» — получится «ель». Слово «ель» есть, но отель — это гостиница, а не дерево. Значит, «от» — часть корня.']]},
+ {pre:[['переехал','пере','ехал'],['дошёл','до','шёл'],['сделал','с','делал'],['сшил','с','шил']],
+  no:[['перец','пере'],['дождь','до'],['слон','с'],
+      ['дорога','до','Уберём «до» — получится «рога». Слово «рога» есть, но дорога не связана с рогами. Значит, «до» — часть корня.']]},
+ {pre:[['разлил','раз','лил'],['изрезал','из','резал'],['бесшумный','бес','шумный'],['безоблачный','без','облачный']],
+  no:[['растение','рас'],['изба','из'],['искра','ис'],
+      ['беседа','бес','Уберём «бес» — получится «еда». Слово «еда» есть, но беседа — это разговор, а не еда. Значит, «бес» — часть корня.']]},
+ {pre:[['выход','вы','ход'],['заход','за','ход'],['пригород','при','город'],['подоконник','под','окно']],
+  no:[['заря','за'],['зал','за'],['вымя','вы'],
+      ['улица','у','Уберём «у» — получится «лица». Слово «лица» есть, но улица не связана с лицом. Значит, «у» — часть корня.']]},
+ {pre:[['приморский','при','морский'],['подводный','под','водный'],['заречный','за','речный'],['подземный','под','земля']],
+  no:[['принтер','при'],['приз','при'],['заноза','за']]},
+ {pre:[['добежал','до','бежал'],['перебежал','пере','бежал'],['сбежал','с','бежал'],['вбежал','в','бежал']],
+  no:[['доска','до'],['дочка','до'],
+      ['бежевый','бе','Бежевый — это цвет, слово не от «бежал»: корень -беж-, приставки нет.'],
+      ['бегемот','бе','Бегемот — это животное, слово не от «бегать»: корень -бегемот-, приставки нет.']]},
+ {pre:[['заморозки','за','мороз'],['подснежник','под','снег'],['перелесок','пере','лес'],['безлунный','без','лунный']],
+  no:[['полено','по'],['пояс','по'],['поляна','по']]},
+ {pre:[['прочитал','про','читал'],['нарисовал','на','рисовал'],['заплакал','за','плакал'],['отпил','от','пил']],
+  no:[['нарцисс','на'],['налим','на'],['нация','на']]}
+];
+var PER_GAME=6;
+
+function negWhy(n){
+  if(n[2])return n[2];
+  var rest=n[0].slice(n[1].length);
+  return 'Уберём «'+n[1]+'» — получится «'+rest+'». Такого слова нет, значит, приставки нет: «'+n[1]+'» здесь — часть корня.';
+}
+function makeItems(round){
+  var items=[];
+  round.pre.forEach(function(p){items.push({w:p[0],ok:true,pre:p[1],base:p[2]});});
+  round.no.forEach(function(n){items.push({w:n[0],ok:false,why:negWhy(n)});});
+  return items;
+}
+function hintFor(it){
+  if(it.ok)return 'Проверим «'+it.w+'»: подбираем слово без приставки — «'+it.base+'». Такое слово есть, значит, в слове есть приставка <b>'+it.pre+'-</b>.';
+  return 'Проверим «'+it.w+'»: '+it.why;
+}
+function starsFor(mistakes,hints){
+  var p=mistakes+hints*0.5;
+  return p<=3?3:(p<=8?2:1);
+}
+/*LOGIC-END*/
+
+function $(id){return document.getElementById(id);}
+function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var bank=$('pfBank'),fb=$('pfFeedback'),hintBtn=$('pfHintBtn');
+var order,roundNo,round,items,found,total,mistakes,hints,hintMode,locked;
+var cfParts=[],cfAnim=null;
+
+function startGame(){
+  stopCf();
+  order=shuffle(ROUNDS).slice(0,PER_GAME);
+  roundNo=0;mistakes=0;hints=0;
+  $('cnCf').style.display='none';
+  $('cnOverlay').classList.add('hidden');
+  loadRound();
+}
+
+function setFb(cls,html,withNext){
+  fb.className='pf-feedback'+(cls?' pf-feedback--'+cls:'');
+  fb.innerHTML='<span class="pf-feedback__text">'+html+'</span>';
+  if(withNext){
+    var b=document.createElement('button');
+    b.className='pf-next';b.type='button';
+    b.textContent=roundNo+1>=order.length?'Закончить 🏁':'Дальше ▶';
+    b.addEventListener('click',nextRound);
+    fb.appendChild(b);
+    setTimeout(function(){b.focus({preventScroll:true});},0);
+  }
+}
+
+function setHintMode(on){
+  hintMode=on;
+  hintBtn.classList.toggle('on',on);
+  hintBtn.textContent=on?'👆 Нажми на слово':'🔎 Проверь слово';
+  [].forEach.call(bank.children,function(c){c.classList.toggle('pf-card--aim',on);});
+}
+
+function loadRound(){
+  round=order[roundNo];found=0;locked=false;
+  items=makeItems(round);
+  total=round.pre.length;
+  $('pfExplain').innerHTML='';$('pfExplain').hidden=true;
+  hintBtn.disabled=false;
+  setHintMode(false);
+  bank.innerHTML='';
+  shuffle(items).forEach(function(it){
+    var el=document.createElement('button');
+    el.type='button';el.className='pf-card';
+    el.innerHTML='<span class="pf-card__w">'+esc(it.w)+'</span><span class="pf-card__sub"></span>';
+    el._it=it;
+    el.addEventListener('click',function(){pick(el);});
+    bank.appendChild(el);
+  });
+  var ex=round.pre[Math.floor(Math.random()*round.pre.length)];
+  $('pfHintEx').innerHTML='Например: <span class="pf-pre">'+esc(ex[1])+'</span>'+esc(ex[0].slice(ex[1].length))+' — '+esc(ex[2])+'.';
+  updateProg();
+  setFb('','Нажимай на слова с приставкой. Не уверен? Попробуй подсказку 👆');
+}
+
+function updateProg(){
+  var p=(roundNo+(found/total))/order.length;
+  $('pfProgFill').style.width=Math.round(p*100)+'%';
+  $('pfProgText').textContent='Раунд '+(roundNo+1)+' из '+order.length;
+  $('pfCount').textContent='Найдено слов с приставкой: '+found+' из '+total;
+}
+
+function preHTML(it){
+  return '<span class="pf-pre">'+esc(it.pre)+'</span>'+esc(it.w.slice(it.pre.length));
+}
+
+function pick(el){
+  var it=el._it;
+  if(locked||el.disabled)return;
+  if(hintMode){
+    hints++;
+    setHintMode(false);
+    el.classList.add('pf-card--peek');
+    setFb('tip','💡 '+hintFor(it)+'<br>Теперь реши сам — нажми на слово, если в нём есть приставка.');
+    return;
+  }
+  el.disabled=true;
+  if(it.ok){
+    found++;
+    el.classList.add('pf-card--ok');
+    el.querySelector('.pf-card__w').innerHTML=preHTML(it);
+    el.querySelector('.pf-card__sub').textContent='← '+it.base;
+    updateProg();
+    if(found===total){
+      locked=true;
+      setTimeout(finishRound,600);
+    }else{
+      setFb('ok','Верно! В слове <b>'+esc(it.w)+'</b> есть приставка <b>'+esc(it.pre)+'-</b>: можно сказать «'+esc(it.base)+'». Осталось найти: '+(total-found));
+    }
+  }else{
+    mistakes++;
+    el.classList.add('pf-card--wrong');
+    el.querySelector('.pf-card__sub').textContent='приставки нет';
+    setFb('bad','В слове <b>«'+esc(it.w)+'»</b> приставки нет. '+esc(it.why));
+  }
+}
+
+function finishRound(){
+  setHintMode(false);
+  hintBtn.disabled=true;
+  [].forEach.call(bank.children,function(c){
+    if(!c.disabled){
+      c.disabled=true;c.classList.add('pf-card--revealed');
+      c.querySelector('.pf-card__sub').textContent='приставки нет';
+    }
+  });
+  var ex=$('pfExplain'),html='<h3>Слова с приставкой</h3><ul>';
+  round.pre.forEach(function(p){
+    var it={w:p[0],pre:p[1]};
+    html+='<li>'+preHTML(it)+' — слово без приставки: <b>'+esc(p[2])+'</b></li>';
+  });
+  html+='</ul><h3>Слова без приставки</h3><ul>';
+  round.no.forEach(function(n){html+='<li><b>'+esc(n[0])+'</b> — '+esc(negWhy(n))+'</li>';});
+  ex.innerHTML=html+'</ul>';ex.hidden=false;
+  setFb('done','🎉 Все слова с приставкой найдены! Приставка стоит перед корнем.',true);
+  $('pfProgFill').style.width=Math.round((roundNo+1)/order.length*100)+'%';
+}
+
+function nextRound(){
+  roundNo++;
+  if(roundNo>=order.length){win();return;}
+  loadRound();
+  var t=$('pfTask').getBoundingClientRect();
+  if(t.top<0||t.top>window.innerHeight*.6)$('pfTask').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function win(){
+  var stars=starsFor(mistakes,hints);
+  var s='';for(var i=0;i<3;i++)s+=i<stars?'⭐ ':'☆ ';
+  $('cnWinStars').textContent=s.trim();
+  $('cnWinTitle').textContent=stars===3?'Отлично!':'Молодец!';
+  $('cnWinSub').textContent='Ты прошёл все раунды и научился отличать приставку от части корня.';
+  $('cnWinScore').innerHTML='<span>✗ Ошибок: '+mistakes+'</span><span>💡 Подсказок: '+hints+'</span>';
+  $('cnCf').style.display='block';
+  $('cnOverlay').classList.remove('hidden');
+  if(stars>=2)launchCf();
+  setTimeout(function(){$('cnWinBtn').focus({preventScroll:true});},0);
+}
+
+function launchCf(){
+  var cv=$('cnCf');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var ctx=cv.getContext('2d');
+  var clrs=['#7BBFD4','#F5D76E','#FF8A7A','#6BC5A0','#A78BFA','#FFD580'];
+  cfParts=Array.from({length:120},function(){return{
+    x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,
+    r:Math.random()*7+3,clr:clrs[Math.floor(Math.random()*clrs.length)],
+    vx:(Math.random()-.5)*5,vy:Math.random()*3+1.5,
+    va:(Math.random()-.5)*.16,angle:Math.random()*Math.PI*2,
+    isRect:Math.random()<.55,aspect:Math.random()*.5+.4};});
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    cfParts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.angle+=p.va;p.vy+=.045;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+      ctx.fillStyle=p.clr;ctx.globalAlpha=Math.max(0,1-p.y/(cv.height*1.1));
+      if(p.isRect)ctx.fillRect(-p.r/2,-(p.r*p.aspect)/2,p.r,p.r*p.aspect);
+      else{ctx.beginPath();ctx.arc(0,0,p.r*.55,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    });
+    cfParts=cfParts.filter(function(p){return p.y<cv.height+30;});
+    if(cfParts.length>0)cfAnim=requestAnimationFrame(draw);
+  })();
+}
+
+function stopCf(){
+  if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=null;}
+  cfParts=[];
+  var cv=$('cnCf');
+  if(cv&&cv.getContext)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+}
+
+hintBtn.addEventListener('click',function(){
+  if(locked)return;
+  if(hintMode){setHintMode(false);setFb('','Хорошо, подсказка отменена. Нажимай на слова с приставкой.');return;}
+  setHintMode(true);
+  setFb('tip','Нажми на слово, которое хочешь проверить, — я подскажу, как это сделать. Слово при этом не выбирается.');
+});
+$('cnWinBtn').addEventListener('click',startGame);
+startGame();
+})();
+</script>
+</body>
+</html>
