@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Буквы и звуки: игра для 1–2 класса — чего в слове больше? | Успевайка</title>
+  <meta name="description" content="Бесплатная игра «Буквы и звуки» для 1–2 класса: рассели 27 слов по домикам — букв больше, звуков больше или поровну. С подсказками и звуковым разбором, без регистрации.">
+  <link rel="canonical" href="https://uspevaika-online.ru/game-sounds.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uspevaika-online.ru/game-sounds.html">
+  <meta property="og:title" content="Буквы и звуки: игра для 1–2 класса — чего в слове больше? | Успевайка">
+  <meta property="og:description" content="Рассели слова по трём домикам: букв больше, чем звуков, поровну или звуков больше, чем букв.">
+  <meta property="og:image" content="https://uspevaika-online.ru/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Успевайка">
+  <meta name="theme-color" content="#7BBFD4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Мобильные браузеры рисуют вокруг нажатого элемента голубой прямоугольник с острыми углами — отключаем */
+    :root, a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; }
+    a, button, summary, label, [role="button"] { touch-action: manipulation; }
+    :root {
+      --sky: #7BBFD4; --sky-light: #C8E8F4; --sky-pale: #DCF0F8;
+      --yellow: #F5D76E; --yellow-dark: #E8C84A; --coral: #FF8A7A;
+      --green: #6BC5A0; --brown: #6B4E3D; --ink: #2C3E50; --muted: #6B7C8D; --bg: #F0F9FF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    h1, h2, h3, h4 { font-family: 'Rubik', sans-serif; line-height: 1.25; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    section { padding: 64px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    .nav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.93); backdrop-filter:blur(18px); box-shadow:0 2px 16px rgba(123,191,212,.12); }
+    .nav__inner { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+    .nav__logo { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .nav__logo img { height:44px; width:auto; border-radius:6px; }
+    .nav__links { display:flex; align-items:center; gap:24px; list-style:none; }
+    .nav__links a { font-size:.9rem; font-weight:600; color:var(--muted); transition:color .2s; }
+    .nav__links a:hover, .nav__links a.active { color:var(--sky); }
+    .nav__right { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .nav__phone { font-family:'Rubik',sans-serif; font-weight:600; color:var(--muted); white-space:nowrap; font-size:.88rem; }
+    .nav__phone:hover { color:var(--sky); }
+    .nav__cta { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,var(--sky) 0%,#5aafc8 100%); color:#fff; padding:9px 20px; border-radius:50px; font-size:.88rem; font-weight:700; white-space:nowrap; box-shadow:0 4px 14px rgba(123,191,212,.38); }
+    .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .burger span { display:block; width:24px; height:3px; background:var(--ink); border-radius:3px; }
+    .nav__mobile { display:none; flex-direction:column; background:var(--bg); border-top:1px solid var(--sky-light); padding:0 24px 16px; }
+    .nav__mobile a { display:block; padding:12px 0; font-weight:600; border-bottom:1px solid var(--sky-pale); color:var(--ink); }
+    .nav__mobile a:last-child { border-bottom:none; }
+    .nav__mobile.open { display:flex; }
+
+    /* PAGE HERO */
+    .gp-hero { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); padding: 36px 0 28px; }
+    .gp-breadcrumb { display:flex; align-items:center; gap:6px; font-size:.88rem; color:var(--muted); margin-bottom:18px; flex-wrap:wrap; }
+    .gp-breadcrumb a { color:var(--sky); font-weight:600; }
+    .gp-breadcrumb__sep { color:var(--sky-light); }
+    .gp-hero__eyebrow { font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--sky); margin-bottom:10px; }
+    .gp-hero__title { font-size:clamp(1.7rem,4vw,2.5rem); font-weight:800; margin-bottom:12px; }
+    .gp-hero__title .accent { color:var(--sky); }
+    .gp-hero__sub { color:var(--muted); font-size:1rem; max-width:580px; line-height:1.72; margin-bottom:22px; }
+
+    /* GAME AREA */
+    .gp-play { background: var(--bg); padding: 0 0 56px; }
+    .game-wrapper { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 2px solid var(--sky-light); box-shadow: 0 8px 32px rgba(123,191,212,.15); }
+    .gw-bar { height: 5px; background: linear-gradient(90deg, var(--sky), var(--yellow), var(--coral), var(--green)); }
+    .game-footer { max-width: 820px; margin: 28px auto 0; text-align: center; }
+    .game-footer-text { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
+    .game-footer__cta { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--sky), #5aafc8); color: #fff; padding: 12px 28px; border-radius: 50px; font-size: .95rem; font-weight: 700; box-shadow: 0 4px 16px rgba(123,191,212,.35); }
+
+    /* RULE CARD */
+    .gp-rule { background: #fff; padding: 40px 0 48px; }
+    .gp-rule__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 960px; margin: 28px auto 0; }
+    .gp-rule__card { border-radius: 18px; padding: 20px; }
+    .gp-rule__card--h { background: #EBF7FB; border: 2px solid var(--sky); }
+    .gp-rule__card--s { background: #EAF9F3; border: 2px solid var(--green); }
+    .gp-rule__card--c { background: #FFF1EE; border: 2px solid var(--coral); }
+    .gp-rule__card--c .gp-rule__label { color: #8a3123; }
+    .gp-rule__label { font-size: 1rem; font-weight: 900; margin-bottom: 10px; }
+    .gp-rule__card--h .gp-rule__label { color: #1a5a78; }
+    .gp-rule__card--s .gp-rule__label { color: #1a5438; }
+    .gp-rule__list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .gp-rule__list li { font-size: .88rem; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+    .gp-rule__list li::before { content: '→'; color: var(--sky); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .section-title { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; text-align: center; margin-bottom: 8px; }
+    .section-title .accent { color: var(--sky); }
+    .section-subtitle { text-align: center; color: var(--muted); font-size: .95rem; max-width: 480px; margin: 0 auto; line-height: 1.65; }
+
+    /* CTA */
+    .gp-cta { background: linear-gradient(135deg, var(--sky) 0%, #4ea8c4 100%); text-align: center; padding: 56px 0; }
+    .gp-cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .gp-cta p { color: rgba(255,255,255,.88); font-size: 1rem; margin-bottom: 28px; max-width: 480px; margin-left:auto; margin-right:auto; line-height: 1.72; }
+    .gp-cta-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--sky); padding: 14px 34px; border-radius: 50px; font-size: 1rem; font-weight: 700; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+
+    /* FOOTER */
+    .footer { background:var(--ink); color:rgba(255,255,255,.7); padding:40px 0; }
+    .footer__inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .footer__logo { display:flex; align-items:center; gap:14px; font-family:'Rubik',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; }
+    .footer__logo img { height:64px; width:auto; padding:6px 12px; background:#fff; border-radius:16px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+    .footer__tagline { font-family:'Nunito',sans-serif; font-size:.9rem; font-weight:600; line-height:1.45; color:rgba(255,255,255,.82); text-align:left; }
+    .footer__copy { font-size:.85rem; text-align:center; }
+    .footer__socials { display:flex; gap:10px; }
+    .footer__socials a { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#fff; }
+    .footer__socials svg { width:20px; height:20px; fill:currentColor; }
+
+    /* GAME INNER */
+    .ls-inner { padding: 20px 20px 24px; }
+    .ls-tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:16px; }
+    .ls-tab { font-family:'Nunito',sans-serif; font-size:.92rem; font-weight:800; color:var(--ink); background:#fff; border:2px solid var(--sky-light); border-radius:50px; padding:9px 18px; cursor:pointer; }
+    .ls-tab[aria-pressed="true"] { background:var(--yellow); border-color:var(--yellow-dark); }
+    .ls-prog-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .ls-prog-track { flex:1; height:8px; background:var(--sky-pale); border-radius:999px; overflow:hidden; }
+    .ls-prog-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--sky),var(--green)); border-radius:999px; transition:width .4s; }
+    .ls-prog-text { font-size:.85rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+    .ls-pool { background:var(--sky-pale); border-radius:16px; padding:16px 12px; min-height:196px; display:flex; flex-direction:column; gap:14px; justify-content:center; align-items:center; }
+    .ls-word { padding:8px 28px; border-radius:16px; border:2.5px solid var(--sky); background:#fff; font-size:clamp(1.7rem,6vw,2.2rem); line-height:1.35; font-weight:800; letter-spacing:.04em; cursor:grab; user-select:none; -webkit-user-select:none; touch-action:none; box-shadow:0 3px 10px rgba(44,62,80,.12); }
+    .ls-word.drag { cursor:grabbing; position:relative; z-index:50; box-shadow:0 14px 36px rgba(0,0,0,.25); pointer-events:none; }
+    .ls-word.err { animation:ls-shake .45s; }
+    @keyframes ls-shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+    .ls-hint { font-family:'Nunito',sans-serif; font-size:.92rem; font-weight:800; color:#1a5a78; background:#fff; border:2px solid var(--sky-light); border-radius:50px; padding:10px 20px; cursor:pointer; }
+    .ls-hint:hover, .ls-tab:hover { border-color:var(--sky); }
+    .ls-parts { display:flex; gap:5px; justify-content:center; }
+    .ls-part { min-width:36px; text-align:center; border-radius:10px; overflow:hidden; background:#fff; border:2px solid var(--sky-light); font-weight:800; }
+    .ls-part b { display:block; font-size:1.15rem; padding:2px 4px; }
+    .ls-part span { display:block; font-size:.92rem; padding:3px 5px; background:#EBF7FB; white-space:nowrap; min-height:29px; }
+    .ls-part--none { border-color:#c3ccd4; } .ls-part--none span { background:#e6eaee; color:#52616f; }
+    .ls-part--two { border-color:var(--yellow-dark); } .ls-part--two span { background:#FDF1C4; }
+    .ls-fb { min-height:3.2em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:.97rem; font-weight:700; line-height:1.5; padding:10px 6px; color:var(--muted); }
+    .ls-fb.ok { color:#1d6b48; } .ls-fb.no { color:#a83a2a; } .ls-fb.tip { color:#1a5a78; }
+
+    /* HOUSES */
+    .ls-houses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+    .ls-house { --c:var(--sky); --p:#EBF7FB; --t:#1a5a78; display:flex; flex-direction:column; font-family:'Nunito',sans-serif; color:var(--ink); background:none; border:none; cursor:pointer; transition:transform .15s; border-radius:12px; }
+    .ls-house--eq { --c:var(--green); --p:#EAF9F3; --t:#1a5438; }
+    .ls-house--snd { --c:var(--coral); --p:#FFF1EE; --t:#8a3123; }
+    .ls-house:hover, .ls-house.over { transform:translateY(-3px); }
+    .ls-house.over .ls-body { box-shadow:inset 0 0 0 4px var(--c); }
+    .ls-roof { display:block; width:100%; height:auto; fill:var(--c); }
+    .ls-body { flex:1; width:88%; margin:-1px auto 0; min-height:178px; background:var(--p); border:3px solid var(--c); border-top:none; border-radius:0 0 12px 12px; padding:8px 6px 10px; display:flex; flex-direction:column; gap:10px; }
+    .ls-sign { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:3.9em; background:#fff; border:2px solid var(--c); border-radius:10px; padding:5px 3px; font-size:clamp(.76rem,2.3vw,1rem); font-weight:800; line-height:1.22; color:var(--t); }
+    .ls-in { display:flex; flex-direction:column; gap:6px; align-items:center; }
+    .ls-guest { background:#fff; border:2px solid var(--c); border-radius:9px; padding:2px 8px; font-size:clamp(.88rem,2.8vw,1.08rem); font-weight:800; animation:ls-pop .35s; }
+    @keyframes ls-pop { from{transform:scale(.5)} 60%{transform:scale(1.12)} to{transform:scale(1)} }
+    .ls-tab:focus-visible, .ls-hint:focus-visible, .ls-house:focus-visible, .hs-win-btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+
+    .hs-overlay { position:fixed; inset:0; background:rgba(44,62,80,.72); display:flex; align-items:center; justify-content:center; z-index:500; padding:20px; }
+    .hs-overlay.hidden { display:none; }
+    .hs-win-card { background:#fff; border-radius:24px; padding:36px 32px 32px; text-align:center; max-width:340px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,.35); animation:hs-win-in .5s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes hs-win-in { from{transform:scale(.5) rotate(-8deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+    .hs-win-stars { font-size:2.4rem; margin-bottom:4px; letter-spacing:4px; }
+    .hs-win-title { font-family:'Rubik',sans-serif; font-size:2.1rem; font-weight:900; color:var(--sky); margin-bottom:8px; }
+    .hs-win-sub { font-size:1rem; color:var(--muted); margin-bottom:24px; line-height:1.5; }
+    .hs-win-score { display:flex; justify-content:center; gap:24px; margin-bottom:20px; font-size:1.05rem; font-weight:800; }
+    .hs-win-btn { background:linear-gradient(135deg,var(--sky),var(--green)); color:#fff; padding:14px 32px; border-radius:999px; font-size:1.1rem; font-weight:800; box-shadow:0 4px 16px rgba(91,175,196,.4); font-family:'Nunito',sans-serif; cursor:pointer; border:none; }
+    .hs-win-again { display:block; margin:14px auto 0; background:none; border:none; font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:700; color:var(--muted); text-decoration:underline; cursor:pointer; }
+    [hidden] { display:none !important; }
+    .hs-cf { position:fixed; inset:0; pointer-events:none; z-index:499; display:none; }
+
+    @media (max-width: 600px) {
+      .burger { display:flex; }
+      .nav__links, .nav__phone, .nav__cta { display:none; }
+      .gp-rule__grid { grid-template-columns:1fr; }
+      .ls-inner { padding:16px 10px 18px; }
+      .ls-houses { gap:6px; }
+      .ls-body { width:94%; padding:6px 4px 8px; }
+      .ls-tabs { flex-wrap:nowrap; gap:6px; }
+      .ls-tab { flex:1; padding:7px 4px; font-size:.8rem; line-height:1.25; border-radius:14px; }
+      .ls-guest { padding:2px 4px; font-size:.82rem; }
+      .footer__inner { flex-direction:column; text-align:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ls-word.err, .ls-guest, .hs-win-card { animation:none; }
+      .ls-prog-fill, .ls-house { transition:none; }
+    }
+  
+
+    /* Меню: когда пункты не помещаются в одну строку, показываем бургер (телефон и кнопка — в выпадающем меню) */
+    @media (max-width: 1100px) {
+      .nav__links, .nav__phone, .nav__cta { display: none; }
+      .burger { display: flex; }
+    }
+    @media (min-width: 1101px) { .nav__mobile { display: none !important; } }
+      .gp-more { background: #fff; padding: 48px 0; border-top: 2px solid var(--sky-light); }
+    .gp-more h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; color: var(--ink); margin-bottom: 8px; text-align: center; }
+    .gp-more__lead { text-align: center; color: var(--muted); font-size: .95rem; margin-bottom: 22px; }
+    .gp-more__row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; max-width: 880px; margin-left: auto; margin-right: auto; }
+    .gp-more__chip { background: var(--sky-pale); color: var(--ink); border: 2px solid var(--sky-light); padding: 9px 18px; border-radius: 50px; font-size: .9rem; font-weight: 700; transition: all .2s; }
+    .gp-more__chip:hover { background: var(--sky); border-color: var(--sky); color: #fff; transform: translateY(-1px); }
+    .gp-more__all { text-align: center; margin-top: 18px; }
+    .gp-more__all a { color: var(--sky); font-weight: 800; border-bottom: 2px solid var(--sky-light); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "name": "Буквы и звуки: рассели слова по домикам — учебная игра",
+        "description": "Бесплатная развивающая игра для 1–2 класса. Рассели слова по домикам: букв больше, чем звуков, букв и звуков поровну или звуков больше, чем букв.",
+        "url": "https://uspevaika-online.ru/game-sounds.html",
+        "inLanguage": "ru-RU",
+        "isAccessibleForFree": true,
+        "educationalLevel": "1–2 класс",
+        "about": {"@type": "Thing", "name": "Русский язык"},
+        "learningResourceType": "game",
+        "interactivityType": "active",
+        "provider": {"@type": "EducationalOrganization", "name": "Успевайка", "url": "https://uspevaika-online.ru/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uspevaika-online.ru/"},
+          {"@type": "ListItem", "position": 2, "name": "Учебные игры", "item": "https://uspevaika-online.ru/games.html"},
+          {"@type": "ListItem", "position": 3, "name": "Буквы и звуки"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo"><img src="images/logo.png" alt="Логотип Успевайка"></a>
+    <ul class="nav__links">
+      <li><a href="index.html#story">История</a></li>
+      <li><a href="index.html#lessons">Занятия</a></li>
+      <li><a href="index.html#teachers">Репетиторы</a></li>
+      <li><a href="index.html#pricing">Цены</a></li>
+      <li><a href="index.html#subjects">Предметы</a></li>
+      <li><a href="games.html" class="active">Игры</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="tel:+79097923750" class="nav__phone">+7 909 792-3750</a>
+      <a href="index.html#contact" class="nav__cta">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="index.html#story">История</a>
+    <a href="index.html#lessons">Занятия</a>
+    <a href="index.html#teachers">Репетиторы</a>
+    <a href="index.html#pricing">Цены</a>
+    <a href="index.html#subjects">Предметы</a>
+    <a href="games.html">Игры</a>
+    <a href="index.html#contact">Контакты</a>
+    <a href="index.html#contact" style="color:var(--sky);font-weight:800;">→ Записаться на пробное</a>
+  </div>
+</nav>
+
+<section class="gp-hero">
+  <div class="container">
+    <nav class="gp-breadcrumb" aria-label="Навигация">
+      <a href="index.html">← Главная</a><span class="gp-breadcrumb__sep">/</span>
+      <a href="games.html">Игры</a><span class="gp-breadcrumb__sep">/</span>
+      <span>Буквы и звуки</span>
+    </nav>
+    <div class="gp-hero__eyebrow">🏠 Русский язык · 1–2 класс</div>
+    <h1 class="gp-hero__title">Буквы и звуки: <span class="accent">рассели слова</span></h1>
+    <p class="gp-hero__sub">Чего в слове больше — букв или звуков? Произнеси слово вслух, посчитай и посели его в нужный домик. Осторожно: в некоторых словах спрятался секрет!</p>
+  </div>
+</section>
+
+<section class="gp-play">
+  <div class="container">
+    <div class="game-wrapper">
+      <div class="gw-bar"></div>
+      <div class="ls-inner">
+        <div class="ls-tabs" id="lsTabs" role="group" aria-label="Набор слов">
+          <button class="ls-tab" type="button">1. Короткие слова</button>
+          <button class="ls-tab" type="button">2. Слова с секретом</button>
+          <button class="ls-tab" type="button">3. Слова подлиннее</button>
+        </div>
+        <div class="ls-prog-row">
+          <div class="ls-prog-track" id="lsBar" role="progressbar" aria-label="Расселено слов" aria-valuemin="0" aria-valuenow="0" aria-valuemax="9"><div class="ls-prog-fill" id="lsFill"></div></div>
+          <span class="ls-prog-text" id="lsCount">Расселено: 0 из 9</span>
+        </div>
+        <div class="ls-pool">
+          <div class="ls-word" id="lsWord" aria-live="polite"></div>
+          <button class="ls-hint" id="lsHint" type="button">🔍 Разобрать по звукам</button>
+          <div class="ls-parts" id="lsParts" hidden></div>
+        </div>
+        <div class="ls-fb" id="lsFb" role="status"></div>
+        <div class="ls-houses" id="lsHouses">
+          <button class="ls-house ls-house--let" type="button" data-zone="letters">
+            <svg class="ls-roof" viewBox="0 0 200 62" aria-hidden="true"><path d="M100 2 198 56q2 6-5 6H7q-7 0-5-6z"/></svg>
+            <span class="ls-body"><span class="ls-sign">Букв больше, чем звуков</span><span class="ls-in"></span></span>
+          </button>
+          <button class="ls-house ls-house--eq" type="button" data-zone="equal">
+            <svg class="ls-roof" viewBox="0 0 200 62" aria-hidden="true"><path d="M100 2 198 56q2 6-5 6H7q-7 0-5-6z"/></svg>
+            <span class="ls-body"><span class="ls-sign">Букв и звуков поровну</span><span class="ls-in"></span></span>
+          </button>
+          <button class="ls-house ls-house--snd" type="button" data-zone="sounds">
+            <svg class="ls-roof" viewBox="0 0 200 62" aria-hidden="true"><path d="M100 2 198 56q2 6-5 6H7q-7 0-5-6z"/></svg>
+            <span class="ls-body"><span class="ls-sign">Звуков больше, чем букв</span><span class="ls-in"></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="game-footer">
+      <p class="game-footer-text">Понравилась игра? Попробуй занятие с репетитором по русскому языку!</p>
+      <a href="index.html#contact" class="game-footer__cta">Записаться на занятие →</a>
+    </div>
+  </div>
+</section>
+
+<canvas class="hs-cf" id="hsCf"></canvas>
+<div class="hs-overlay hidden" id="hsOv">
+  <div class="hs-win-card">
+    <div class="hs-win-stars" id="hsWinStars">⭐ ⭐ ⭐</div>
+    <h2 class="hs-win-title" id="hsWinTitle">Молодец!</h2>
+    <p class="hs-win-sub" id="hsWinSub">Все слова расселены.</p>
+    <button class="hs-win-btn" id="hsWinBtn">🔄 Играть снова</button>
+    <button class="hs-win-again" id="lsAgain" type="button">Повторить этот набор</button>
+  </div>
+</div>
+
+<section class="gp-rule">
+  <div class="container">
+    <h2 class="section-title">Почему букв и звуков бывает <span class="accent">не поровну</span>?</h2>
+    <p class="section-subtitle">Буквы мы видим и пишем, а звуки слышим и произносим. Ищи в слове буквы с секретом.</p>
+    <div class="gp-rule__grid">
+      <div class="gp-rule__card gp-rule__card--h">
+        <div class="gp-rule__label">Букв больше</div>
+        <ul class="gp-rule__list">
+          <li><span><strong>Ь</strong> и <strong>Ъ</strong> звука не обозначают</span></li>
+          <li><span><strong>путь</strong> [пут’]: 4 буквы, 3 звука</span></li>
+        </ul>
+      </div>
+      <div class="gp-rule__card gp-rule__card--s">
+        <div class="gp-rule__label">Поровну</div>
+        <ul class="gp-rule__list">
+          <li><span>каждая буква — один звук: <strong>шум</strong></span></li>
+          <li><span>или Ь, Ъ «молчит», зато Е, Ё, Ю, Я даёт два звука: <strong>льёт</strong> [л’й’от]</span></li>
+        </ul>
+      </div>
+      <div class="gp-rule__card gp-rule__card--c">
+        <div class="gp-rule__label">Звуков больше</div>
+        <ul class="gp-rule__list">
+          <li><span><strong>Е, Ё, Ю, Я</strong> дают два звука в начале слова, после гласной и после Ь, Ъ</span></li>
+          <li><span><strong>яма</strong> [й’ама]: 3 буквы, 4 звука</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="section-subtitle" style="margin-top:20px;">Значок ’ рядом со звуком показывает, что звук мягкий.</p>
+  </div>
+</section>
+
+<section class="gp-more">
+  <div class="container">
+    <h2>Другие игры</h2>
+    <p class="gp-more__lead">Тренируйся дальше — все игры бесплатные, без регистрации.</p>
+    <div class="gp-more__row">
+      <a class="gp-more__chip" href="game-vowels.html">Гласные и Согласные</a>
+      <a class="gp-more__chip" href="game-consonants.html">Домики согласных</a>
+      <a class="gp-more__chip" href="game-yot.html">Йотированные гласные</a>
+      <a class="gp-more__chip" href="game-roots.html">Однокоренные слова</a>
+      <a class="gp-more__chip" href="game-stress.html">Ударения в словах</a>
+      <a class="gp-more__chip" href="game-speech.html">Части речи</a>
+      <a class="gp-more__chip" href="game-actions.html">Кто что делает?</a>
+      <a class="gp-more__chip" href="game-clothes.html">Одежда и цвета</a>
+      <a class="gp-more__chip" href="game-prefix.html">В каком слове есть приставка?</a>
+    </div>
+    <div class="gp-more__row">
+      <a class="gp-more__chip" href="game-times.html">Таблица умножения</a>
+      <a class="gp-more__chip" href="game-count.html">Счёт до 100</a>
+      <a class="gp-more__chip" href="game-english.html">Английские слова</a>
+      <a class="gp-more__chip" href="game-truth.html">Правда или ложь?</a>
+      <a class="gp-more__chip" href="game-components.html">Компоненты сложения и вычитания</a>
+      <a class="gp-more__chip" href="game-compose-10.html">Состав числа от 6 до 10</a>
+      <a class="gp-more__chip" href="game-compose-20.html">Состав числа в пределах 20</a>
+      <a class="gp-more__chip" href="game-minuend.html">Найди уменьшаемое</a>
+      <a class="gp-more__chip" href="game-twins.html">Двойняшки</a>
+    </div>
+    <p class="gp-more__all"><a href="games.html">Все обучающие игры →</a></p>
+  </div>
+</section>
+
+<section class="gp-cta">
+  <div class="container">
+    <h2>Хочешь разобраться глубже?</h2>
+    <p>Запишись на пробное занятие с репетитором по русскому языку — объясним любое правило так, чтобы запомнилось навсегда.</p>
+    <a href="index.html#contact" class="gp-cta-btn">
+      Записаться на занятие
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__logo"><img loading="lazy" src="images/logo.png" alt="Логотип Успевайка">
+      <span class="footer__tagline">Команда онлайн-репетиторов<br>для школьников 1–11 классов</span>
+    </div>
+    <div class="footer__copy">© 2024 Успевайка. Все права защищены.</div>
+    <div class="footer__socials">
+      <a href="https://t.me/uspevaika" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      <a href="https://api.whatsapp.com/send?phone=79097923750" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      <a href="https://vk.ru/club.uspevaika" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.779.677.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.745-.576.745z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var burger=document.getElementById('burger'), mobileMenu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){mobileMenu.classList.toggle('open');});
+  mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileMenu.classList.remove('open');});});
+</script>
+
+<script>
+(function(){'use strict';
+/*LOGIC-START*/
+// Слово = буквы через пробел : звуки под каждой буквой («-» — звука нет, «+» — два звука)
+var SETS=[
+  ['п у т ь:п у т’ -','ю л а:й’+у л а','с ъ е л:с - й’+э л','л а н ь:л а н’ -','ё р ш:й’+о р ш','ш у м:ш у м','л ь ё т:л’ - й’+о т','р ы с ь:р ы с’ -','я м а:й’+а м а'],
+  ['к о н ь:к о н’ -','с о л ь:с о л’ -','м ы ш ь:м ы ш -','п ь ё т:п’ - й’+о т','е л ь:й’+э л’ -','к о т:к о т','ё ж:й’+о ш','ю г:й’+у к','м а я к:м а й’+а к'],
+  ['п и с ь м о:п’ и с’ - м о','к о н ь к и:к а н’ - к’ и','т е т р а д ь:т’ и т р а т’ -','с е м ь я:с’ и м’ - й’+а','п о д ъ е з д:п а д - й’+э с т','к р ы ш а:к р ы ш а','ё л к а:й’+о л к а','з м е я:з м’ и й’+а','я б л о к о:й’+а б л а к а']
+].map(function(s){return s.map(parse);});
+function parse(s){
+  var p=s.split(':'),L=p[0].split(' ');
+  var S=p[1].split(' ').map(function(x){return x==='-'?[]:x.split('+');});
+  var n=S.reduce(function(a,x){return a+x.length;},0);
+  return {word:L.join(''),letters:L,sounds:S,nL:L.length,nS:n,
+    tr:'['+S.map(function(x){return x.join('');}).join('')+']',
+    ans:L.length>n?'letters':L.length<n?'sounds':'equal'};
+}
+function plural(n,a,b,c){var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c);}
+function explain(w){
+  var r=[];
+  w.sounds.forEach(function(s,i){
+    var l=w.letters[i].toUpperCase();
+    if(!s.length)r.push('буква '+l+' звука не обозначает');
+    if(s.length===2){
+      var p=w.letters[i-1];
+      var where=!p?'в начале слова':/[ьъ]/.test(p)?'после '+p.toUpperCase():'после гласной';
+      r.push('буква '+l+' '+where+' даёт два звука');
+    }
+  });
+  return r.length?r.join(', а '):'здесь каждая буква обозначает один звук';
+}
+function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=r[i];r[i]=r[j];r[j]=t;}return r;}
+/*LOGIC-END*/
+
+function $(id){return document.getElementById(id);}
+var tabs=[].slice.call(document.querySelectorAll('.ls-tab')),houses=[].slice.call(document.querySelectorAll('.ls-house'));
+var wordEl=$('lsWord'),partsEl=$('lsParts'),hintBtn=$('lsHint');
+var level=0,queue=[],idx=0,clean=0,missed=false,busy=true,winTimer=null,drag=null,cfAnim=null,cfParts=[];
+
+function start(n){
+  level=n;queue=shuffle(SETS[n]);idx=0;clean=0;
+  clearTimeout(winTimer);endDrag();stopCf();
+  $('hsOv').classList.add('hidden');
+  houses.forEach(function(h){h.querySelector('.ls-in').innerHTML='';});
+  tabs.forEach(function(t,i){t.setAttribute('aria-pressed',i===n);});
+  setFb('','Сколько в слове букв, а сколько звуков? Нажми на нужный домик или перетащи в него слово.');
+  next();
+}
+function next(){
+  $('lsFill').style.width=idx/queue.length*100+'%';
+  $('lsBar').setAttribute('aria-valuenow',idx);
+  $('lsCount').textContent='Расселено: '+idx+' из '+queue.length;
+  missed=false;partsEl.hidden=true;
+  busy=idx>=queue.length;
+  hintBtn.hidden=busy;
+  wordEl.textContent=busy?'🎉':queue[idx].word;
+  if(busy)winTimer=setTimeout(showWin,1600);
+}
+function setFb(c,t){$('lsFb').className='ls-fb '+c;$('lsFb').textContent=t;}
+function showParts(){
+  var w=queue[idx];
+  partsEl.innerHTML='';
+  w.letters.forEach(function(l,i){
+    var s=w.sounds[i],d=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');
+    d.className='ls-part'+(s.length===0?' ls-part--none':s.length===2?' ls-part--two':'');
+    b.textContent=l;sp.textContent=s.length?s.join(' '):'—';
+    d.appendChild(b);d.appendChild(sp);partsEl.appendChild(d);
+  });
+  partsEl.hidden=false;hintBtn.hidden=true;
+}
+function answer(house){
+  if(busy)return;
+  var w=queue[idx];
+  if(house.dataset.zone===w.ans){
+    if(!missed)clean++;
+    var g=document.createElement('span');
+    g.className='ls-guest';g.textContent=w.word;
+    house.querySelector('.ls-in').appendChild(g);
+    setFb('ok','Верно! '+w.word+' '+w.tr+' — '+plural(w.nL,'буква','буквы','букв')+', '+plural(w.nS,'звук','звука','звуков')+'.');
+    idx++;next();
+  }else{
+    missed=true;showParts();
+    setFb('no','Пока не сюда. Смотри: '+explain(w)+'. Посчитай ещё раз!');
+    wordEl.classList.remove('err');void wordEl.offsetWidth;wordEl.classList.add('err');
+  }
+}
+houses.forEach(function(h){h.addEventListener('click',function(){answer(h);});});
+tabs.forEach(function(t,i){t.addEventListener('click',function(){start(i);});});
+hintBtn.addEventListener('click',function(){
+  if(busy)return;
+  showParts();
+  setFb('tip','Сверху буквы, снизу звуки. Посчитай те и другие и выбери домик.');
+});
+
+// Перетаскивание мышью и пальцем
+function houseAt(x,y){
+  return houses.filter(function(h){var r=h.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;})[0];
+}
+function endDrag(){
+  drag=null;wordEl.classList.remove('drag');wordEl.style.transform='';
+  houses.forEach(function(h){h.classList.remove('over');});
+}
+wordEl.addEventListener('pointerdown',function(e){
+  if(busy||drag||e.button)return;
+  e.preventDefault();
+  wordEl.classList.remove('err');
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,sy:window.scrollY};
+  wordEl.classList.add('drag');
+});
+window.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  // на низком экране домики могут быть ниже края — подкручиваем страницу
+  if(e.clientY>window.innerHeight-50)window.scrollBy({top:14,behavior:'instant'});
+  else if(e.clientY<90)window.scrollBy({top:-14,behavior:'instant'});
+  wordEl.style.transform='translate('+(e.clientX-drag.x)+'px,'+(e.clientY-drag.y+window.scrollY-drag.sy)+'px)';
+  var o=houseAt(e.clientX,e.clientY);
+  houses.forEach(function(h){h.classList.toggle('over',h===o);});
+});
+window.addEventListener('pointerup',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var h=houseAt(e.clientX,e.clientY);
+  endDrag();
+  if(h)answer(h);
+});
+window.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id)endDrag();});
+
+function showWin(){
+  var n=queue.length,last=level===SETS.length-1;
+  $('hsWinStars').textContent=clean===n?'⭐ ⭐ ⭐':clean>=6?'⭐ ⭐':'⭐';
+  $('hsWinTitle').textContent=clean===n?'Молодец!':clean>=6?'Хорошо!':'Все дома!';
+  $('hsWinSub').textContent=clean===n?'Все '+n+' слов расселены без единой ошибки!':'Все слова расселены. С первой попытки: '+clean+' из '+n+'.';
+  $('hsWinBtn').textContent=last?'🔄 Играть сначала':'Следующий набор →';
+  $('hsOv').classList.remove('hidden');
+  $('hsWinBtn').focus();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){$('hsCf').style.display='block';launchCf();}
+}
+$('hsWinBtn').addEventListener('click',function(){start((level+1)%SETS.length);});
+$('lsAgain').addEventListener('click',function(){start(level);});
+
+function launchCf(){
+  var cv=document.getElementById('hsCf');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  var ctx=cv.getContext('2d');
+  var clrs=['#7BBFD4','#F5D76E','#FF8A7A','#6BC5A0','#A78BFA','#FFD580'];
+  cfParts=Array.from({length:120},function(){return{x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,r:Math.random()*7+3,clr:clrs[Math.floor(Math.random()*clrs.length)],vx:(Math.random()-.5)*5,vy:Math.random()*3+1.5,va:(Math.random()-.5)*.16,angle:Math.random()*Math.PI*2,isRect:Math.random()<.55,aspect:Math.random()*.5+.4};});
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    cfParts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.angle+=p.va;p.vy+=.045;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+      ctx.fillStyle=p.clr; ctx.globalAlpha=Math.max(0,1-p.y/(cv.height*1.1));
+      if(p.isRect)ctx.fillRect(-p.r/2,-(p.r*p.aspect)/2,p.r,p.r*p.aspect);
+      else{ctx.beginPath();ctx.arc(0,0,p.r*.55,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    });
+    cfParts=cfParts.filter(function(p){return p.y<cv.height+30;});
+    if(cfParts.length>0)cfAnim=requestAnimationFrame(draw);
+  })();
+}
+
+function stopCf(){
+  if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=null;}
+  cfParts=[];
+  var cv=document.getElementById('hsCf');
+  if(cv&&cv.getContext)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+}
+
+start(0);
+})();
+</script>
+
+</body>
+</html>
